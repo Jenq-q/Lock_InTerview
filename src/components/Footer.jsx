@@ -5,8 +5,8 @@ function Footer() {
         <h4>©SSJ</h4>
       </div>
 
-      <div className="footerLinks">
-        <div className="footerLink">
+      {/* <div className="footerLinks"> */}
+        {/* <div className="footerLink">
           <h4>Quick Link 1</h4>
           <ul>
             <li>Hi</li>
@@ -21,7 +21,7 @@ function Footer() {
             <li>Ksjdf</li>
           </ul>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -46,12 +46,10 @@ body {
   padding: 20px 40px;
   width: 100%;
   box-sizing: border-box;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  z-index: 100;
 }
-
+.footerContent h4{
+  color: aliceblue;
+}
 .footerLinks {
   display: flex;
   gap: 40px;                     
@@ -75,7 +73,7 @@ body {
 }
 
 .container{
-  height: 100px;
+  height: 200px;
   border: 1px solid rgb(138, 179, 254);
   border-radius: 16px;
   background-color: #f0f0f0;
@@ -108,11 +106,20 @@ body {
 }
 .title h1{
   align-self: center;
+  font-size: 100px; 
+  margin-bottom: 20px;
 }
 .title p{
   align-self: center;
   text-align: center;
-  margin: 20px 0px;
+  margin: 30px 100px;
+  color: rgb(54, 54, 54);
+}
+.title span{
+  align-self: center;
+  text-align: center;
+  margin: 0px 0px;
+  color: black;
 }
 .title .btns{
   display: flex;
@@ -121,7 +128,7 @@ body {
 }
 .cardSection {
   display: flex;
-  gap: 20px; 
+  gap: 80px; 
   flex-wrap: wrap;
 }
 

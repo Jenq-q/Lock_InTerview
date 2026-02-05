@@ -94,7 +94,7 @@ body {
   background-color: transparent;
   border: 1px solid #443fa7;
   border-radius: 6px;
-  color: white;
+  color: rgb(61, 61, 61);
   outline: none;
   transition: border 0.2s;
 }
@@ -155,4 +155,17 @@ body {
 .footerText a {
   color: #443fa7;
   text-decoration: none;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  padding: 10px 20px;
+  margin-top: 4px;
+  background-color: white;
+  border: 1px solid red;
+  display: flex;
+  justify-self: right;
+  align-items: end;
+  width: fit-content;
 }
