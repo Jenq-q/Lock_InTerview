@@ -1,0 +1,156 @@
+/* .{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, sans-serif;
+} */
+
+body {
+  background-color: #ffffff;
+}
+
+/* Main layout */
+.signin {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left panel */
+.bar {
+  width: 45%;
+  background-color: #443fa7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
+
+.barText {
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.return {
+  align-self: flex-end;
+  padding: 10px 0;
+}
+
+.return a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.return a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Right panel */
+.signBox {
+  width: 55%;
+  background: linear-gradient(180deg, #f5f5f5, #d7d7d7);
+  padding: 80px 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+/* Headings */
+.signBox h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #443fa7;
+  margin-bottom: 8px;
+  color: #1f1f1f;
+}
+
+.signBox span {
+  color: #1f1f1f;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Labels */
+.signBox h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  margin-top: 18px;
+  color: #181818;
+}
+
+/* Inputs (LoginSignup component) */
+.signBox input {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: transparent;
+  border: 1px solid #443fa7;
+  border-radius: 6px;
+  color: rgb(40, 40, 40);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.signBox input:focus {
+  border-color:#443fa7;
+}
+
+/* Remember + Forgot */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #1f1f1f;
+  margin-top: 18px;
+}
+
+.options a {
+  color: #1f1f1f;
+  text-decoration: none;
+}
+
+.options a:hover {
+  color: #6f6cff;
+}
+
+/* Button */
+.btn {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn button {
+  background-color: transparent;
+  border: 1px solid#443fa7;
+  color: #443fa7;
+  padding: 10px 36px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn button:hover {
+  background-color:#443fa7;
+  color: #ffffff;
+}
+
+/* Footer text */
+.footerText {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #2d2d2d;
+  text-align: center;
+}
+
+.footerText a {
+  color: #443fa7;
+  text-decoration: none;
+}
