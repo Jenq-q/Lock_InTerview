@@ -1,108 +1,132 @@
 // "use client";
 
 // import Link from 'next/link';
-// import LoginSignup from '@/components/LoginSignup';
-// import Button from '@/components/Button';
 // import styles from './signup.module.css';
 // import { useRouter } from "next/navigation";
+// import { useState } from "react";
+// import {
+//     useCreateUserWithEmailAndPassword,
+//     useSendEmailVerification,
+// } from "react-firebase-hooks/auth";
+// import {auth } from "../../../../backend/firebase";
 
 // export default function SignUp() {
-//     const router = useRouter();
+//   const router=useRouter();
+//     const [createUser] = useCreateUserWithEmailAndPassword(auth);
+//     const [sendEmailVerification]= useSendEmailVerification(auth);
+
+//     const [email, setEmail]=useState("");
+//     const [password, setPassword]=useState("");
+//     const[error,setError]=useState("");
+
+//     const onSubmit = async ()=>{
+//         await createUser(email,password);
+//         await sendEmailVerification();
+//         const validationError = validateForm();
+//           if (validationError) {
+//             setError(validationError);
+//           return;
+//           }
+//         setError("");
+//         router.push("/dashboard"); 
+//     }
+
+//   const validateForm = () => {
+//     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//     if (!emailRegex.test(email)) {
+//       return "Enter a valid email address";
+//     }
+
+//     if (password.length <= 8) {
+//       return "Password must be more than 8 characters";
+//     }
+
+//     return "";
+//   };
+
 //   return (
 //     <div className={styles.signin}>
 //       <div className={styles.bar}>
-//         <h1 className={styles.barText}>
-//           Hello There!
-//         </h1>
+//         <h1 className={styles.barText}>Hello There!</h1>
 //         <div className={styles.return}>
 //           <Link href="/">Back</Link>
 //         </div>
 //       </div>
-//       <div className={styles.signBox}>
-//             <div className={styles.container}>
-//               <h1>Sign Up</h1>
-//               <span>Welcome back. Please sign-in to your account</span>
-//               <h3>Full Name</h3>
-//               <LoginSignup typeName={"text"}/>
-//               <h3>Email</h3>
-//               <LoginSignup typeName={"email"}/>
-//               <h3>Username</h3>
-//               <LoginSignup typeName={"text"}/>
-//               <h3>Password</h3>
-//               <LoginSignup typeName={"password"}/>
-//             </div>
-//             <div className={styles.btn}>
-//             <Link href="/dashboard">
-//                 <Button onclick={() => router.push("/dashboard")} btn_name={"Sign Up"}/>
-//             </Link>
+//     <div className={styles.signBox}>
+//           <div className="signInheader">
+//             <h1>SIGN-UP</h1>
+//             <span>Sign up to create your account!</span>
+//     </div>
+
+//           <div className={styles.inputBox}>
+//             <input 
+//               type="text"
+//               onChange={(e)=> setEmail(e.target.value)}
+//               value={email}
+//               placeholder='email'
+//               className={styles.inputField}/>
+
+//             <input 
+//               type="password"
+//               onChange={(e)=> setPassword(e.target.value)}
+//               value={password}
+//               placeholder='password'
+//               className={styles.inputField}/>  
 //         </div>
+        
+//         <button className={styles.btn_signin}
+//             onClick={onSubmit}>
+//                 Sign Up
+//             </button> 
 //         <div className={styles.footerText}>
 //           Already have an account? <a href="/sign_in">Sign-in</a>
 //         </div>
+//         <div className="errorMsg">
+//                   {error && <p className={styles.error}>{error}</p>}
 //         </div>
-//         {/* <div className={styles.options}>
-//           <label>
-//             <input type="checkbox" />
-//             <span>Remember me</span>
-//           </label>
-//           <a href="#">Forgot Password?</a>
-//         </div> */}
+        
 //       </div>
+//     </div>
 //   );
 // }
 
 "use client";
 
 import Link from 'next/link';
-import LoginSignup from '@/components/LoginSignup';
-import Button from '@/components/Button';
 import styles from './signup.module.css';
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { createClient } from "../../../lib/supabse/client"; 
 
 export default function SignUp() {
   const router = useRouter();
+  const supabase = createClient();
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    username: "",
-    password: ""
-  });
-
+  const [email, setEmail] = useState("");
+  const [username, setUsername]= useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-
-  const handleChange = (key: string, value: string) => {
-    setForm({ ...form, [key]: value });
-  };
+  const [loading, setLoading] = useState(false);
 
   const validateForm = () => {
-    // Name
-    if (!form.name.trim()) {
-      return "Name cannot be empty";
+    if (!username.trim()) {
+      return "Username is required";
     }
-
-    // Email
+    if (username.length < 3) {
+      return "Username must be at least 3 characters";
+    }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(form.email)) {
+    if (!emailRegex.test(email)) {
       return "Enter a valid email address";
     }
-
-    // Username (min 8 chars, only . and _ allowed)
-    const usernameRegex = /^[a-zA-Z0-9._]{8,}$/;
-    if (!usernameRegex.test(form.username)) {
-      return "Username must be at least 8 characters and only use . or _";
-    }
-
-    // Password
-    if (form.password.length <= 8) {
+    if (password.length <= 8) {
       return "Password must be more than 8 characters";
     }
-
     return "";
   };
 
-  const handleSubmit = () => {
+  const onSubmit = async () => {
+    // Validate first before making any request
     const validationError = validateForm();
     if (validationError) {
       setError(validationError);
@@ -110,7 +134,52 @@ export default function SignUp() {
     }
 
     setError("");
-    router.push("/dashboard");
+    setLoading(true);
+
+    try {
+      const { data, error: signUpError } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    data: {
+      username,
+      full_name: username,
+    },
+  },
+});
+
+if (signUpError) {
+  setError(signUpError.message);
+  return;
+}
+
+if (!data.user) {
+  setError("Signup failed. Please try again.");
+  return;
+}
+
+// Now TypeScript knows data.user is NOT null below this line
+const { error: profileError } = await supabase
+  .from("profiles")
+  .insert({
+    id: data.user.id,
+    username: username,
+  });
+
+if (profileError) {
+  setError(profileError.message);
+  return;
+}
+ if (data.user) {
+        router.push("/dashboard");
+      }
+
+    } 
+    catch (err) {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -121,53 +190,49 @@ export default function SignUp() {
           <Link href="/">Back</Link>
         </div>
       </div>
-
       <div className={styles.signBox}>
-        <div className={styles.container}>
-          <h1>Sign Up</h1>
-          <span>Welcome back. Please sign-in to your account</span>
-
-          <h3>Full Name</h3>
-          <LoginSignup
-            typeName="text"
-            value={form.name}
-            onChange={(e: any) => handleChange("name", e.target.value)}
+        <div className="signInheader">
+          <h1>SIGN-UP</h1>
+          <span>Sign up to create your account!</span>
+        </div>
+        <div className={styles.inputBox}>
+          <input
+            type="text"
+            onChange={(e) => setUsername(e.target.value)}
+            value={username}
+            placeholder='username'
+            className={styles.inputField}
           />
-
-          <h3>Email</h3>
-          <LoginSignup
-            typeName="email"
-            value={form.email}
-            onChange={(e: any) => handleChange("email", e.target.value)}
+          <input
+            type="text"
+            onChange={(e) => setEmail(e.target.value)}
+            value={email}
+            placeholder='email'
+            className={styles.inputField}
           />
-
-          <h3>Username</h3>
-          <LoginSignup
-            typeName="text"
-            value={form.username}
-            onChange={(e: any) => handleChange("username", e.target.value)}
+          <input
+            type="password"
+            onChange={(e) => setPassword(e.target.value)}
+            value={password}
+            placeholder='password'
+            className={styles.inputField}
           />
-
-          <h3>Password</h3>
-          <LoginSignup
-            typeName="password"
-            value={form.password}
-            onChange={(e: any) => handleChange("password", e.target.value)}
-          />
-
         </div>
 
-        <div className={styles.btn}>
-          <Button onClick={handleSubmit} btn_name="Sign Up" />
-        </div>
+        <button
+          className={styles.btn_signin}
+          onClick={onSubmit}
+          disabled={loading}
+        >
+          {loading ? "Signing up..." : "Sign Up"}
+        </button>
 
         <div className={styles.footerText}>
           Already have an account? <a href="/sign_in">Sign-in</a>
         </div>
         <div className="errorMsg">
-                  {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={styles.error}>{error}</p>}
         </div>
-        
       </div>
     </div>
   );

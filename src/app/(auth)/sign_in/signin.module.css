@@ -1,10 +1,3 @@
-/* .{
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Inter", system-ui, sans-serif;
-} */
-
 body {
   background-color: #ffffff;
 }
@@ -59,6 +52,7 @@ body {
   flex-direction: column;
   justify-content: center;
   color: white;
+  gap: 20px;
 }
 
 /* Headings */
@@ -84,9 +78,13 @@ body {
   margin-top: 18px;
   color: #181818;
 }
+.inputBox{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 
-/* Inputs (LoginSignup component) */
-.signBox input {
+}
+.inputBox .inputField {
   width: 100%;
   padding: 12px 14px;
   background-color: transparent;
@@ -97,7 +95,7 @@ body {
   transition: border 0.2s;
 }
 
-.signBox input:focus {
+.inputBox input:focus {
   border-color:#443fa7;
 }
 
@@ -120,26 +118,25 @@ body {
   color: #6f6cff;
 }
 
-/* Button */
-.btn {
-  margin-top: 30px;
-  display: flex;
-  justify-content: center;
-}
 
-.btn button {
-  background-color: transparent;
+.btn_signin {
+  margin-top: 30px;
+  align-self: center;
+  background-color: #443fa7;
   border: 1px solid#443fa7;
-  color: #443fa7;
+  color: #fbfbfb;
   padding: 10px 36px;
   border-radius: 20px;
   cursor: pointer;
   transition: 0.3s ease;
+  width: 200px;
 }
 
-.btn button:hover {
+.btn_signin:hover {
   background-color:#443fa7;
   color: #ffffff;
+  transition: ease-in-out 0.3s;
+  transform: translateY(2px);
 }
 
 /* Footer text */
