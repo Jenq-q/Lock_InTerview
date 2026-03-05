@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: rgb(232, 231, 231);
+}
+
+.landingNav {
+  height: 60px;                
+  background-color: #443fa7;
+  display: flex;
+  align-items: center;         
+  justify-content: space-between;
+  padding: 0 40px;
+  margin: 20px 20px;
+  border: 1px solid rgb(255, 255, 255) ;
+  border-radius: 10px;
+  position: fixed;
+  width: -webkit-fill-available;
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  margin: 0;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 20px;                    
+  list-style: none;             
+  margin: 0;
+  padding: 0;
+}
+
+.navList li {
+  color: white;
+  cursor: pointer;
+}
+
+.footerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;      
+  background-color: #443fa7;    
+  padding: 20px 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.footerContent h4{
+  color: aliceblue;
+}
+.footerLinks {
+  display: flex;
+  gap: 40px;                     
+}
+
+.footerLink h4 {
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+.footerLink ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footerLink ul li {
+  margin-bottom: 5px;
+  cursor: pointer;
+  color: rgb(170, 172, 250);
+}
+
+.container{
+  height: 200px;
+  border: 1px solid rgb(138, 179, 254);
+  border-radius: 16px;
+  background-color: #f0f0f0;
+  padding: 20px;
+  width: 200px; 
+  text-align: center;
+  margin-top: 50px;
+  box-shadow: 10px 10px 10px rgb(200, 200, 200);
+  transition: transform 0.3s ease-in-out;
+}
+
+.container:hover{
+  transform:translateY(-5px);
+  cursor: pointer;
+}
+.contentBox{
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  flex: 1; 
+  padding: 20px;
+  align-items: center;
+}
+
+.title{
+  color: #443fa7;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.title h1{
+  align-self: center;
+  font-size: 100px; 
+  margin-bottom: 20px;
+}
+.title p{
+  align-self: center;
+  text-align: center;
+  margin: 30px 100px;
+  color: rgb(54, 54, 54);
+}
+.title span{
+  align-self: center;
+  text-align: center;
+  margin: 0px 0px;
+  color: black;
+}
+.title .btns{
+  display: flex;
+  gap: 10px;
+  align-self: center;
+}
+.cardSection {
+  display: flex;
+  gap: 80px; 
+  flex-wrap: wrap;
+}
